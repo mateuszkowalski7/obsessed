@@ -15,8 +15,8 @@ import { sendTradeNotification } from "@/lib/notifications/email";
 import { closeOpenPosition, upsertOpenPositionFromBuyTrade } from "@/lib/trading/lifecycle";
 import { recordBenchmarkPoints, runAutomationCycle } from "@/lib/trading/automation";
 
-export async function POST(request: Request) {
-    const requestIdempotencyKey = request.headers.get("x-idempotency-key");
+async function runDailyAnalysisScheduler(request: Request) {
+  const requestIdempotencyKey = request.headers.get("x-idempotency-key");
   const auth = request.headers.get("authorization");
   if (!env.CRON_SECRET || auth !== `Bearer ${env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -182,4 +182,12 @@ export async function POST(request: Request) {
     idempotencyKey: cycle.idempotencyKey,
     ...cycle.result,
   });
+}
+
+export async function GET(request: Request) {
+  return runDailyAnalysisScheduler(request);
+}
+
+export async function POST(request: Request) {
+  return runDailyAnalysisScheduler(request);
 }

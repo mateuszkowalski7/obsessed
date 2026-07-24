@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { env, hasSupabaseServiceRole } from "@/lib/env";
+import { env, getSupabaseServiceRoleKey, hasSupabaseServiceRole } from "@/lib/env";
 
 let admin: ReturnType<typeof createClient> | null = null;
 
@@ -9,7 +9,7 @@ export function createAdminClient() {
   }
 
   if (!admin) {
-    admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL!, env.SUPABASE_SERVICE_ROLE_KEY!, {
+    admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL!, getSupabaseServiceRoleKey()!, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,

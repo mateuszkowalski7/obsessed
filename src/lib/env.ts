@@ -18,6 +18,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_SUPABASE_ANON_KEY: optionalNonEmpty,
   NEXT_PUBLIC_ALLOWED_LOGIN_EMAIL: optionalNonEmpty,
   SUPABASE_SERVICE_ROLE_KEY: optionalNonEmpty,
+  SUPABASE_SECRET_KEY: optionalNonEmpty,
   OPENAI_API_KEY: optionalNonEmpty,
   OPENAI_MODEL: z.string().min(1).default("gpt-5.3-codex"),
   ANALYSIS_TIMEZONE: z.string().default("Europe/Warsaw"),
@@ -45,6 +46,7 @@ export const env = envSchema.parse({
   NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   NEXT_PUBLIC_ALLOWED_LOGIN_EMAIL: process.env.NEXT_PUBLIC_ALLOWED_LOGIN_EMAIL,
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+  SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   OPENAI_MODEL: process.env.OPENAI_MODEL,
   ANALYSIS_TIMEZONE: process.env.ANALYSIS_TIMEZONE,
@@ -79,8 +81,12 @@ export function hasOpenAIConfig() {
 
 export function hasSupabaseServiceRole() {
   return Boolean(
-    env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY,
+    env.NEXT_PUBLIC_SUPABASE_URL && getSupabaseServiceRoleKey(),
   );
+}
+
+export function getSupabaseServiceRoleKey() {
+  return env.SUPABASE_SERVICE_ROLE_KEY ?? env.SUPABASE_SECRET_KEY;
 }
 
 export function isSingleUserRuntime() {
