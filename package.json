@@ -6,12 +6,28 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "analyze:daily": "tsx scripts/run-daily-analysis.ts",
+    "smoke:automation": "tsx scripts/smoke-automation.ts",
+    "verify:persistence:seed": "tsx scripts/verify-supabase-persistence.ts seed",
+    "verify:persistence:verify": "tsx scripts/verify-supabase-persistence.ts verify",
+    "verify:persistence:fallback": "tsx scripts/verify-supabase-persistence.ts fallback"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.3",
+    "@supabase/supabase-js": "^2.110.8",
+    "clsx": "^2.1.1",
+    "date-holidays": "^3.33.0",
+    "dayjs": "^1.11.21",
+    "lucide-react": "^1.26.0",
     "next": "16.2.11",
+    "openai": "^6.49.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "recharts": "^3.10.0",
+    "stripe": "^22.3.2",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -21,6 +37,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   }
 }
